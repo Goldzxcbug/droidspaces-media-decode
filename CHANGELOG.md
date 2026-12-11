@@ -1,5 +1,14 @@
 # 更新日志
 
+## v0.5.2
+
+- 修复 Chrome 硬解 HEVC 时后台收帧阻塞新输入的问题。后台只尝试获取已就绪的帧，显式同步保留原有等待行为。
+- H.264 和 HEVC 解码复用已导出的 surface 时，按原输入编号回收迟到的输出，避免旧帧覆盖新画面。
+- 将显示级 surface 表与每个解码上下文的待收帧队列分开，VA 分配和 PRIME 导入均可使用扩容后的表。
+- 发布 ARM64 驱动和 `SHA256SUMS`，沿用 Debian 12 构建环境和 `HEVC10=1 AV1=0` 发布配置。
+
+Chrome 实机播放数据来自上游候选版，见[收帧修复与验证记录](https://github.com/Goldzxcbug/droidspaces-media-decode/blob/v0.5.2/doc/chrome-frame-delivery.md)。[分发跟踪 issue #3](https://github.com/Goldzxcbug/droidspaces-package/issues/3)
+
 ## v0.5.1
 
 - 发布 ARM64 驱动及 `SHA256SUMS` 到 `Goldzxcbug/droidspaces-media-decode`。
