@@ -192,6 +192,9 @@ ANGLE Vulkan 能完成硬解，但图像导入黑屏；ANGLE OpenGL 的画面正
 逐条对照实测见 [`doc/browser-vaapi-guide.md`](doc/browser-vaapi-guide.md) 第 2.5 节。
 重启浏览器后生效。
 
+Chrome 在 HEVC 硬解时若反复卡顿，可对照[收帧修复与验证记录](doc/chrome-frame-delivery.md)
+和[已知限制](doc/known-limitations.md)排查。
+
 本机（nabu / SM8150）固件不支持 AV1，发布版驱动也默认不声明该
 profile。B 站等站点默认给 AV1 时 Chrome 会静默走软解（页面流畅、
 驱动 0 配对帧），看起来像"配了没生效"。播放器里选 AVC / HEVC。

@@ -244,8 +244,9 @@ Full instructions, flags, profile configuration and verification steps are in
   Wayland there). Vulkan cannot be turned off from the command line — this Chrome build
   has no `--disable-vulkan` switch — so if someone enabled it in
   `chrome://flags`, set it back to `Disabled` by hand
-- Firefox is recommended for HEVC playback (Chrome has a platform-level
-  presentation-feedback issue on the anland display bridge)
+- For Chrome HEVC stalls, see [Chrome frame delivery](doc/chrome-frame-delivery.md)
+  for the driver fix and its validation limits. The Anland
+  presentation-feedback issue has also been observed separately.
 - Quick check: `bash tools/check-browser-vaapi.sh`
 - 0.4.3 45-second Firefox soak at 720p: 924 exports, 0 solid-green, 0 truncated,
   0 errors, 3863 frames received for 3863 units fed

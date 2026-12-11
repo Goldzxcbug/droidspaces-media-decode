@@ -1127,6 +1127,29 @@ static void external_input_finish(struct external_input *input)
         CHECK(munmap(input->maps[i], input->sizes[i]) == 0);
 }
 
+static void test_surface_pool_capacity(void)
+{
+    struct fixture f;
+    init_driver(&f);
+    VASurfaceID pool[70];
+    OK(f.vt.vaCreateSurfaces2(&f.va, VA_RT_FORMAT_YUV420, 128, 96,
+                              pool, 70, NULL, 0));
+    VASurfaceStatus status;
+    OK(f.vt.vaQuerySurfaceStatus(&f.va, pool[69], &status));
+    CHECK(status == VASurfaceReady);
+
+    struct external_input input;
+    external_input_init(&input, 0);
+    VASurfaceID imported = import_input(&f, VA_SURFACE_ATTRIB_MEM_TYPE_DRM_PRIME_2,
+                                        &input.prime);
+    OK(f.vt.vaQuerySurfaceStatus(&f.va, imported, &status));
+    CHECK(status == VASurfaceReady);
+    OK(f.vt.vaDestroySurfaces(&f.va, &imported, 1));
+    OK(f.vt.vaDestroySurfaces(&f.va, pool, 70));
+    external_input_finish(&input);
+    finish_driver(&f);
+}
+
 static void test_prime_import(void)
 {
     for (int kind = 0; kind < 3; kind++) {
@@ -1982,6 +2005,7 @@ int main(void)
     test_rejected_parameters();
     test_decoded_surface_visible_geometry();
     test_concurrent_destruction();
+    test_surface_pool_capacity();
     test_prime_import();
     test_prime_import_rejects();
     test_prime_size_discovery();
